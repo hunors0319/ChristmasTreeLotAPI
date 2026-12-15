@@ -1,0 +1,79 @@
+@ChristmasTreeLotAPI_HostAddress = https://localhost:7136
+
+### várt 200 time: 9,51s size: 3kb
+
+GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees
+
+### várt 200 time: 502,49ms size: 126b
+
+GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/10
+ 
+### várt 404 time: 419,52 size: 162b
+
+GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/500
+
+### várt 404 time: 390,6ms size: 0b
+
+GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/abc
+
+### várt 201 time: size:
+
+POST {{ChristmasTreeLotAPI_HostAddress}}/api/trees
+Content-Type: application/json
+
+{
+  "species": "Nordmann-fenyő",
+  "grower": "Fenyőliget Kertészet",
+  "heightCm": 170, 
+  "price": 15900,
+  "isPotted": false 
+}
+
+### várt 400 time: 221,79 size: 314b
+
+POST {{ChristmasTreeLotAPI_HostAddress}}/api/trees
+Content-Type: application/json
+
+{
+  "species": "Nordmann-fenyő",
+  "grower": "Fenyőliget Kertészet",
+  "heightCm": 30, 
+  "price": 500,
+  "isPotted": false 
+}
+
+### várt: 204 time: 258.04ms size: 0b
+
+PUT {{ChristmasTreeLotAPI_HostAddress}}/api/trees/25
+Content-Type: application/json
+
+{
+  "species": "Nordmann-fenyő",
+  "grower": "Fenyőliget Kertészet",
+  "heightCm": 170, 
+  "price": 15900,
+  "isPotted": false,
+  "isSold": true
+}
+
+### várt: 404 time: 310,05 ms size: 162b
+
+PUT {{ChristmasTreeLotAPI_HostAddress}}/api/trees/999
+Content-Type: application/json
+
+{
+  "species": "Nordmann-fenyő",
+  "grower": "Fenyőliget Kertészet",
+  "heightCm": 170, 
+  "price": 15900,
+  "isPotted": false,
+  "isSold": true
+}
+
+### várt: 204 time: 52,04ms size: 0b
+
+DELETE {{ChristmasTreeLotAPI_HostAddress}}/api/trees/25
+
+### várt: 404 time: 17,26 ms size: 162b
+
+DELETE {{ChristmasTreeLotAPI_HostAddress}}/api/trees/25
