@@ -16,7 +16,7 @@ GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/500
 
 GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/abc
 
-### várt 201 time: size:
+### várt 201 time: 314,4 ms size: 132b
 
 POST {{ChristmasTreeLotAPI_HostAddress}}/api/trees
 Content-Type: application/json
@@ -77,3 +77,7 @@ DELETE {{ChristmasTreeLotAPI_HostAddress}}/api/trees/25
 ### várt: 404 time: 17,26 ms size: 162b
 
 DELETE {{ChristmasTreeLotAPI_HostAddress}}/api/trees/25
+
+### szorgalmi várt: 200 time: 465,47ms size: 1,6kb
+
+GET {{ChristmasTreeLotAPI_HostAddress}}/api/trees/budget/10000

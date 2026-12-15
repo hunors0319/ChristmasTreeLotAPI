@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using ChristmasTreeLotAPI.Models;
 using ChristmasTreeLotAPI.Data;
 
+namespace ChristmasTreeLotAPI.Controllers;
+
 [Route("api/[controller]")]
 [ApiController]
 public class TreesController : ControllerBase
@@ -28,6 +30,12 @@ public class TreesController : ControllerBase
             return NotFound();
         }
         return tree;
+    }
+    // GET /api/trees/budget/{maxPrice}
+    [HttpGet("budget/{price:int}")]
+    public async Task<ActionResult<IEnumerable<Tree>>> GetTreesWithBudget(int price)
+    {
+        return await _context.Trees.Where(x => x.Price <= price && x.IsSold == false).OrderBy(x => x.Price).ToListAsync();
     }
     // POST: api/Trees
     [HttpPost]
